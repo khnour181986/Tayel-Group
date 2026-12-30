@@ -42,7 +42,7 @@ body.mo header.top a{visibility:hidden}body.mo #mb{background:var(--red)}
 /* الملف */
 #rd{position:fixed;z-index:60;inset:var(--cx) 0 0;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,50%));background:var(--pearl);color:var(--ink);overflow:auto;overscroll-behavior:contain;transition:clip-path .75s cubic-bezier(.65,0,.2,1),visibility 0s .75s}
 #rd.on{visibility:visible;clip-path:circle(150vmax at var(--x,50%) var(--y,50%));transition:clip-path .75s cubic-bezier(.65,0,.2,1)}
-#rd article>header{display:flex;align-items:center;gap:26px;padding:34px 6vw 26px;padding-left:150px;background:linear-gradient(100deg,#bfe3da,#f3ddd2 45%,#dcd9f3 75%,#bfe3da)}
+#rd article>header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:26px;min-height:124px;padding:14px 6vw;padding-left:150px;background:linear-gradient(100deg,#bfe3da,#f3ddd2 45%,#dcd9f3 75%,#bfe3da)}
 #rd article>header svg{flex:none;width:92px;height:92px;padding:22px;border-radius:50%;background:var(--red);color:#fff}
 #rd h2{font-size:clamp(32px,4.8vw,76px)}
 .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw;padding:46px 6vw 60px;align-items:start}
@@ -51,8 +51,8 @@ body.mo header.top a{visibility:hidden}body.mo #mb{background:var(--red)}
 .im figure:first-child img{max-height:78vh;object-fit:contain;object-position:right top;width:auto;max-width:100%}
 .tx{max-width:64ch}.tx p{margin:0 0 1em}.tx .ld{font-weight:700;font-size:1.12em}.tx h3{font:700 1.3em/1.5 Zain;color:#c22409;margin:1.3em 0 .5em}.tx h3.big{font:800 1.55em/1.5 Kufam;color:var(--ink)}.tx>:first-child{margin-top:0}.tx .wn{font-weight:700;border-inline-start:5px solid var(--red);padding-inline-start:14px}
 #x{position:fixed;z-index:61;left:3vw;top:calc(var(--cx) + 30px);width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;visibility:hidden;opacity:0;transition:opacity .3s,background .2s}#rd.on~#x{visibility:visible;opacity:1}#x:hover{background:var(--red)}#x svg{width:26px;height:26px;display:block;margin:auto}
-#nx{display:flex;justify-content:space-between;gap:16px;padding:0 6vw 60px}#nx button{background:var(--ink);color:#fff;border-radius:34px;padding:12px 30px 14px;font-weight:700;transition:background .2s}#nx button:hover{background:var(--red)}
-@media(max-width:820px){.bd{grid-template-columns:1fr;gap:28px;padding:26px 5vw 40px}#rd article>header{padding:22px 5vw 20px;padding-left:84px;gap:14px}#rd article>header svg{width:62px;height:62px;padding:15px}#x{width:50px;height:50px;top:calc(var(--cx) + 28px)}.im figure:first-child img{max-height:60vh}#nx{padding:0 5vw 60px}#nx button{padding:10px 18px 12px;font-size:18px}}
+#nx{display:flex;justify-content:center;gap:16px;padding:0 6vw 60px}#nx button{background:var(--ink);color:#fff;border-radius:34px;padding:12px 30px 14px;font-weight:700;transition:background .2s}#nx button:hover{background:var(--red)}
+@media(max-width:820px){.bd{grid-template-columns:1fr;gap:28px;padding:26px 5vw 40px}#rd article>header{min-height:86px;padding:10px 5vw;padding-left:78px;gap:14px}#rd article>header svg{width:62px;height:62px;padding:15px}#rd article>header h2{font-size:26px}#x{width:50px;height:50px;top:calc(var(--cx) + 18px)}.im figure:first-child img{max-height:60vh}#nx{padding:0 5vw 60px}#nx button{padding:10px 18px 12px;font-size:18px}}
 body.lk{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.ic i:before,.ic i:after{animation:none}#m,#rd{transition:none!important}}
 section[data-s="8"] .ic{width:210px;margin-left:-105px}section[data-s="8"] .ic span{white-space:nowrap}@media(max-width:820px){section[data-s="8"] .ic{width:160px;margin-left:-80px}section[data-s="8"] .ti h2{font-size:min(9vw,40px)}section[data-s="8"] .ic span{white-space:nowrap}}
@@ -64,7 +64,7 @@ section[data-s="8"] .ic{width:210px;margin-left:-105px}section[data-s="8"] .ic s
 <main>{{SECS}}</main><div id="sp"></div>
 <div id="dial"><svg viewBox="-60 -60 120 120" role="group" aria-label="المحطات"></svg><b>0</b></div><div id="hint">انزل، وادخل الحلقة</div>
 <nav id="m" aria-label="الفهرس"><ul>{{MENU}}</ul></nav>
-<div id="rd" role="dialog" aria-modal="true" tabindex="-1">{{FILES}}<div id="nx"><button data-d="-1"></button><button data-d="1"></button></div></div><button id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M21 3 3 21"/></svg></button>
+<div id="rd" role="dialog" aria-modal="true" tabindex="-1">{{FILES}}<div id="nx"><button>ارجع للحلقة</button></div></div><button id="x" aria-label="ارجع للحلقة"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M21 3 3 21"/></svg></button>
 {{RIBBON}}
 <script>{{WORLD}}</script><script>
 const IMG={{IMG}},WP={{WP}},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -101,12 +101,12 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx+=((e.cli
 // فتح الملفات
 const rd=$('#rd'),x=$('#x'),art=$$('#rd article'),names=art.map(a=>a.querySelector('h2').textContent);let back=null;
 function file(n,el){art.forEach((a,i)=>a.hidden=i!==n);art[n].querySelectorAll('img[data-k]').forEach(i=>{i.src=IMG[i.dataset.k];i.removeAttribute('data-k')});rd.scrollTop=0;rd.setAttribute('aria-label',names[n]);
- const[p,q]=$$('#nx button');p.textContent=n?'السابق: '+names[n-1]:'';p.style.visibility=n?'':'hidden';q.textContent=n<art.length-1?'التالى: '+names[n+1]:'';q.style.visibility=n<art.length-1?'':'hidden';open=n;
+ open=n;
  if(el){back=el;const r=el.querySelector('i').getBoundingClientRect();rd.style.setProperty('--x',r.x+r.width/2+'px');rd.style.setProperty('--y',r.y+r.height/2-top0+'px');zt=items.findIndex(o=>o.el===el);setTimeout(()=>{rd.classList.add('on');document.body.classList.add('lk');rd.focus({preventScroll:true})},still?0:330)}}
 function shut(){if(open<0)return;rd.classList.remove('on');document.body.classList.remove('lk');open=-1;zt=null;slow=[];last=0;back&&back.focus({preventScroll:true})}
-$$('.ic[data-f]').forEach(b=>b.addEventListener('click',()=>file(+b.dataset.f,b)));x.addEventListener('click',shut);$$('#nx button').forEach(b=>b.addEventListener('click',()=>file(open+ +b.dataset.d)));
+$$('.ic[data-f]').forEach(b=>b.addEventListener('click',()=>file(+b.dataset.f,b)));x.addEventListener('click',shut);$('#nx button').addEventListener('click',shut);
 const m=$('#m'),mb=$('#mb'),menu=o=>{m.classList.toggle('on',o);document.body.classList.toggle('mo',o);document.body.classList.toggle('lk',o);mb.textContent=o?'إغلاق':'الفهرس';mb.setAttribute('aria-expanded',o)};
 mb.addEventListener('click',()=>menu(!m.classList.contains('on')));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{menu(false);to(+b.dataset.go)}));$('#lg').addEventListener('click',e=>{e.preventDefault();to(0)});
-addEventListener('keydown',e=>{if(e.key==='Escape'){open>=0?shut():menu(false)}if(open>=0&&e.key==='Tab'){const f=[x,...$$('#nx button')].filter(b=>b.style.visibility!=='hidden'),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){open>=0?shut():menu(false)}if(open>=0&&e.key==='Tab'){const f=[x,$('#nx button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 size();s=goal();requestAnimationFrame(loop);
 </script></body></html>
