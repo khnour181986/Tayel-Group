@@ -1,0 +1,26 @@
+/* نظام الاقتراح التانى: الطريق */
+:root{--as:#1c1e22;--as2:#2a2d33;--wh:#f4f3ee;--co:#e2dfd5;--ye:#ffc61a;--bl:#0b4fa8;--bl2:#083b80;
+--head:Changa,"Segoe UI",sans-serif;--body:Readex,"Segoe UI",sans-serif;
+--h1:clamp(46px,8.4vw,150px);--h2:clamp(34px,5vw,88px);--h3:clamp(22px,2vw,32px);--p:clamp(17px,1.25vw,20px);
+--rail:clamp(26px,4.6vw,72px);--in:clamp(18px,5vw,90px);--r:14px;--go:cubic-bezier(.77,0,.18,1);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}html{background:var(--as)}body{font:400 var(--p)/2 var(--body);color:var(--as);overflow-x:clip}img{display:block}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.35;text-wrap:balance}h2{font-size:var(--h2)}h3{font-size:var(--h3);line-height:1.6}
+.wh{background:var(--wh);color:var(--as)}.co{background:var(--co);color:var(--as)}.as{background:var(--as);color:var(--wh)}.bl{background:var(--bl);color:#fff}.ye{background:var(--ye);color:var(--as)}
+/* لافتة الطريق */
+.sign{background:var(--bl);color:#fff;border-radius:22px;padding:7px;box-shadow:0 18px 40px #0004}.sign>div{border:4px solid #fff;border-radius:16px;padding:18px 34px}
+.chip{display:inline-block;background:var(--bl);color:#fff;border-radius:10px;padding:6px 20px;box-shadow:inset 0 0 0 3px var(--bl),inset 0 0 0 5px #fff}.bl .chip{background:var(--ye);color:var(--as);box-shadow:inset 0 0 0 3px var(--ye),inset 0 0 0 5px var(--as)}
+.kerb{height:16px;background:repeating-linear-gradient(90deg,var(--as) 0 60px,var(--ye) 60px 120px)}
+/* رولة الدهان: مستطيل أصفر يعدى والكلمة تظهر وراه */
+.k{display:inline-block;position:relative;color:transparent;transition:color 0s calc(.35s + var(--i)*.045s)}.k:after{content:"";position:absolute;inset:.18em -.06em;background:var(--ye);transform:scaleX(0);transform-origin:right}.ye .k:after{background:var(--bl)}
+.in .k{color:inherit}.in .k:after{animation:roll .7s calc(var(--i)*.045s) var(--go) both}@keyframes roll{0%{transform:scaleX(0);transform-origin:right}49%{transform:scaleX(1);transform-origin:right}50%{transform:scaleX(1);transform-origin:left}to{transform:scaleX(0);transform-origin:left}}
+/* خط أصفر تحت الأرقام */
+mark{color:inherit;background:linear-gradient(var(--ye),var(--ye)) 100% 88%/0 .42em no-repeat;transition:background-size 1s .35s var(--out);font-weight:600}.on mark{background-size:100% .42em}.as mark,.bl mark{background-image:linear-gradient(#ffc61a80,#ffc61a80)}.bl mark{background-image:linear-gradient(#ffffff4d,#ffffff4d)}.ye mark{background-image:linear-gradient(#fff,#fff)}
+.t>*{transition:opacity .6s,translate .7s var(--out)}.js .t>:not(.on){opacity:0;translate:0 24px}
+/* تبديل الصور */
+.md{position:relative;overflow:hidden;background:var(--as2)}.md figure{position:absolute;inset:0;margin:0;visibility:hidden}.md figure i{position:absolute;inset:0 calc(20%*var(--n)) 0 calc(80% - 20%*var(--n));margin:0 -.5px;overflow:hidden;background-size:cover}.md figure.pv{visibility:visible;z-index:1}.md figure.cu{visibility:visible;z-index:2}
+.md .pic{position:absolute;inset:0;background:center/cover}
+.fs .cu .pic{animation:none}.fx-wipe .cu{animation:wipe 1s var(--go)}@keyframes wipe{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}.fx-wipe .cu .pic{animation:zo 1.6s var(--out)}@keyframes zo{from{scale:1.35}}
+.fx-circ .cu{animation:circ 1.1s var(--go)}@keyframes circ{from{clip-path:circle(0 at 50% 60%)}to{clip-path:circle(110% at 50% 60%)}}
+.fx-push .cu{animation:pu .95s var(--go)}@keyframes pu{from{translate:0 100%}}.fx-push .pv{animation:pv .95s var(--go)}@keyframes pv{to{translate:0 -100%}}
+.fx-bars .cu .pic{mask:linear-gradient(#000,#000);animation:bars 1.1s var(--go)}@property --b{syntax:"<percentage>";inherits:false;initial-value:100%}@keyframes bars{from{--b:0%;mask:repeating-linear-gradient(90deg,#000 0 calc(var(--b)*.2),#0000 calc(var(--b)*.2) 20%)}to{--b:100%;mask:repeating-linear-gradient(90deg,#000 0 calc(var(--b)*.2),#0000 calc(var(--b)*.2) 20%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.js .t>*{opacity:1!important;translate:0!important}.k{color:inherit}}
